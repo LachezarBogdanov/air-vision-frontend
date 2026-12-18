@@ -42,7 +42,7 @@ export default function Aside() {
                 <div className={styles["sidebar-weather"]}>
                     <div className={styles.sun}>☀</div>
                     <div>
-                        <b>20°C</b>
+                        <b>25°C</b>
                         <small>Partly cloudy</small>
                         <small>Local airport time</small>
                     </div>
