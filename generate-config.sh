@@ -1,6 +1,6 @@
 #!/bin/sh
 
-cat <<EOF > /usr/src/app/public/runtime-config.js
+cat <<EOF > /usr/share/nginx/html/runtime-config.js
 window.RUNTIME_CONFIG = {
   APP_NAME: "${APP_NAME}",
   APP_ENV: "${APP_ENV}",
