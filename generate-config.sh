@@ -7,12 +7,8 @@ window.RUNTIME_CONFIG = {
   APP_NAME: "${APP_NAME}",
   APP_ENV: "${APP_ENV}",
   APP_PORT: "${APP_PORT}",
-  FLIGHTS_DATA: 
+  FLIGHTS_DATA: ${FLIGHTS_DATA}
 };
 EOF
-
-printf '%s\n' "$FLIGHTS_DATA" >> "$CONFIG_FILE"
-
-printf '};\n' >> "$CONFIG_FILE"
 
 echo "Runtime config generated!"
