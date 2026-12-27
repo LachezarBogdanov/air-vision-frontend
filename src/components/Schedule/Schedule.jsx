@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Aside from '../Aside/Aside';
 import styles from './Schedule.module.css'
 import ScheduleRow from './ScheduleRow/ScheduleRow';
@@ -285,17 +285,37 @@ import ScheduleRow from './ScheduleRow/ScheduleRow';
 //         status: "Landed"
 //     }
 // };
-const flights = window.RUNTIME_CONFIG?.FLIGHTS_DATA ?? {};
 
 export default function Schedule({
     type
 }) {
+    const [flights, setFlights] = useState({});
     const [flightStatus, setFlightStatus] = useState(type || 'departures');
     const [selectedAirline, setSelectedAirline] = useState('');
     const [selectedStatus, setSelectedStatus] = useState('');
     const [searchQuery, setSearchQuery] = useState('');
 
     const normalizedQuery = searchQuery.trim().toLowerCase();
+
+    useEffect(() => {
+        const fetchFlights = async () => {
+            try {
+                const res = await fetch('/api/config');
+
+                if(!res.ok) {
+                    throw new Error('Failed to fetch flights!');
+                }
+
+                const config = await res.json();
+
+                setFlights(config.FLIGHTS_DATA ?? {});
+            } catch (error) {
+                console.error('Error fetching flights:', error);
+            }
+        }
+
+        fetchFlights();
+    }, []);
 
     const filteredFlights = Object.values(flights).filter((flight) => {
         const matchedType = flight.type === flightStatus;
